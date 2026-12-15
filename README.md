@@ -1,16 +1,104 @@
-# React + Vite
+# StoreHub – E-Commerce Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern and responsive e-commerce frontend built with **React.js** and **Tailwind CSS**, designed to provide a simple and user-friendly online shopping experience.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React.js
+- JavaScript
+- Tailwind CSS
+- React Router DOM
+- Axios
+- Font Awesome
+- Vite
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Customer
+- User registration and login
+- Browse products
+- View product details
+- Shopping cart management
+- Checkout and shipping details
+- Online payment with Razorpay
+- View order history
 
-## Expanding the ESLint configuration
+### Admin
+- Admin dashboard
+- Product management
+- Category management
+- Order management
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Project Structure
+
+```text
+src/
+├── api/
+│   └── axios.js
+├── assets/
+├── components/
+│   ├── Navbar/
+│   └── Footer/
+├── context/
+│   └── AuthContext.jsx
+├── pages/
+│   ├── Home/
+│   ├── Login/
+│   └── Register/
+├── App.jsx
+├── main.jsx
+└── index.css
+```
+
+## Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/inderjitgiri15042002/storehub-frontend.git
+```
+
+2. Navigate to the project directory:
+
+```bash
+cd storehub-frontend
+```
+
+3. Install dependencies:
+
+```bash
+npm install
+```
+
+4. Create a `.env` file in the project root:
+
+```env
+VITE_API_URL=http://localhost:4000/api
+```
+
+5. Start the development server:
+
+```bash
+npm run dev
+```
+
+## Backend
+
+StoreHub frontend connects to the StoreHub backend API.
+
+**Backend Repository:**  
+https://github.com/inderjitgiri15042002/Storehub-backend
+
+## Environment Variables
+
+| Variable | Description |
+|---|---|
+| `VITE_API_URL` | Backend API base URL |
+
+## Status
+
+Frontend development is in progress.
+
+## Author
+
+**Inderjit Giri**
