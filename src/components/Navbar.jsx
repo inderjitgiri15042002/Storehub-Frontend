@@ -1,9 +1,12 @@
 import React, { useState } from "react";
 import logo from "../assets/logo.png";
+import { useAuth } from "../context/AuthContext.jsx";
 
 const Navbar = () => {
   const [searchQuery, setSearchQuery] = useState("");
-  const cartCount = 3; // Replace with dynamic cart state
+  const cartCount = 3;
+
+  const { isAuthenticated, user } = useAuth();
 
   return (
     <nav className="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-slate-200/80 transition-all">
@@ -69,14 +72,28 @@ const Navbar = () => {
             {/* Divider */}
             <div className="h-5 w-px bg-slate-200 hidden sm:block"></div>
 
-            {/* Primary Login CTA */}
-            <a
-              href="/login"
-              className="flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 text-white hover:bg-blue-600 active:scale-95 shadow-sm hover:shadow transition-all duration-200 text-sm font-semibold"
-            >
-              <i className="fa-regular fa-user text-xs"></i>
-              <span>Login</span>
-            </a>
+            {isAuthenticated ? (
+              <div className="flex items-center gap-3">
+                <span className="text-sm font-semibold text-slate-700">
+                  {user?.name}
+                </span>
+
+                <button
+                  onClick={logout}
+                  className="px-4 py-2 rounded-full bg-slate-900 text-white hover:bg-blue-600 text-sm font-semibold"
+                >
+                  Logout
+                </button>
+              </div>
+            ) : (
+              <a
+                href="/login"
+                className="flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 text-white hover:bg-blue-600 text-sm font-semibold"
+              >
+                <i className="fa-regular fa-user text-xs"></i>
+                <span>Login</span>
+              </a>
+            )}
           </div>
         </div>
 
