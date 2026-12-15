@@ -22,7 +22,6 @@ export const AuthProvider = ({ children }) => {
     fetchData();
   }, []);
 
-  // Login user
   const login = async (credentials) => {
     try {
       const res = await api.post("/auth/login", credentials);
@@ -33,7 +32,6 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  // Logout user
   const logout = async () => {
     try {
       await api.post("/auth/logout");

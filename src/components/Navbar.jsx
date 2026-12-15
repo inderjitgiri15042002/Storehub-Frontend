@@ -6,7 +6,7 @@ const Navbar = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const cartCount = 3;
 
-  const { isAuthenticated, user } = useAuth();
+  const { isAuthenticated, user, logout } = useAuth();
 
   return (
     <nav className="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-slate-200/80 transition-all">
