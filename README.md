@@ -99,6 +99,4 @@ https://github.com/inderjitgiri15042002/Storehub-backend
 
 Frontend development is in progress.
 
-## Author
 
-**Inderjit Giri**
