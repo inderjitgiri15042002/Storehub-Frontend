@@ -1,7 +1,18 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { useCart } from "../context/CartContext";
 
 const ProductCard = ({ product }) => {
+  const { addCartItems, loading } = useCart();
+
+  const handleAddToCart = async () => {
+    try {
+      await addCartItems(product._id, 1);
+      alert("Product added to cart successfully!");
+    } catch (error) {
+      alert(error.response?.data?.message || "Failed to add product");
+    }
+  };
+
   const image =
     product.images?.[0] ||
     product.image ||
@@ -22,7 +33,6 @@ const ProductCard = ({ product }) => {
           className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-110"
         />
 
-        {/* Stock Badge */}
         <span
           className={`absolute left-3 top-3 rounded-full px-3 py-1 text-xs font-semibold ${
             product.stock > 0
@@ -40,7 +50,7 @@ const ProductCard = ({ product }) => {
           {category || "General"}
         </p>
 
-        <h3 className="mb-2 line-clamp-1 text-lg font-bold text-slate-800 transition-colors group-hover:text-indigo-600">
+        <h3 className="mb-2 line-clamp-1 text-lg font-bold text-slate-800">
           {product.name}
         </h3>
 
@@ -48,15 +58,19 @@ const ProductCard = ({ product }) => {
           ₹{Number(product.price || 0).toLocaleString("en-IN")}
         </p>
 
+        {/* Add to Cart */}
         <button
-          disabled={product.stock <= 0}
-          onClick={() => {
-            // Add product to cart
-          }}
-          className="w-full cursor-pointer rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+          onClick={handleAddToCart}
+          disabled={product.stock <= 0 || loading}
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
         >
-          <i className="fa-solid fa-cart-shopping mr-2"></i>
-          {product.stock > 0 ? "Add to Cart" : "Out of Stock"}
+          <i className="fa-solid fa-cart-shopping"></i>
+
+          {loading
+            ? "Adding..."
+            : product.stock > 0
+              ? "Add to Cart"
+              : "Out of Stock"}
         </button>
       </div>
     </div>
