@@ -75,12 +75,12 @@ const Navbar = () => {
             {isAuthenticated ? (
               <div className="flex items-center gap-3">
                 <span className="text-sm font-semibold text-slate-700">
-                  {user?.name}
+                  {user?.name?.charAt(0).toUpperCase() + user?.name?.slice(1)}
                 </span>
 
                 <button
                   onClick={logout}
-                  className="px-4 py-2 rounded-full bg-slate-900 text-white hover:bg-blue-600 text-sm font-semibold"
+                  className="px-4 py-2 rounded-full cursor-pointer bg-slate-900 text-white hover:bg-blue-600 text-sm font-semibold"
                 >
                   Logout
                 </button>

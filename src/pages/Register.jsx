@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import toast from "react-hot-toast";
 
 const Register = () => {
   const [name, setName] = useState("");
@@ -20,7 +21,7 @@ const Register = () => {
 
     try {
       await register({ name, email, password });
-
+      toast.success("Account created. Please login.");
       navigate("/login");
     } catch (err) {
       setError(err.response?.data?.message || "Registration failed");

@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import api from "../api/axios";
+import toast from "react-hot-toast";
 
 const AuthContext = createContext();
 
@@ -20,25 +21,17 @@ export const AuthProvider = ({ children }) => {
     };
 
     fetchData();
-  }, []);
+  }, [user]);
 
   const login = async (credentials) => {
-    try {
-      const res = await api.post("/auth/login", credentials);
-      setUser(res.data.user);
-      return res.data;
-    } catch (err) {
-      throw err;
-    }
+    const res = await api.post("/auth/login", credentials);
+    setUser(res.data.user);
+    return res.data;
   };
 
   const register = async (credentials) => {
-    try {
-      const res = await api.post("/auth/register", credentials);
-      return res.data;
-    } catch (err) {
-      throw err;
-    }
+    const res = await api.post("/auth/register", credentials);
+    return res.data;
   };
 
   const logout = async () => {

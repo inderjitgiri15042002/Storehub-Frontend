@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import toast from "react-hot-toast";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -19,7 +20,7 @@ const Login = () => {
 
     try {
       await login({ email, password });
-
+      toast.success("Welcome back");
       navigate("/");
     } catch (err) {
       setError(err.response?.data?.message || "Invalid email or password");
