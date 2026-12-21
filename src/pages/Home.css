@@ -1,0 +1,38 @@
+.animated-text {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+  width: 0;
+  border-right: 4px solid oklch(54.6% 0.245 262.881);
+
+  animation:
+    typing 3.6s steps(23) infinite,
+    blink 0.65s steps(1) infinite;
+}
+
+@keyframes typing {
+  0%,
+  8% {
+    width: 0;
+  }
+
+  55%,
+  100% {
+    width: 23ch;
+  }
+}
+
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-text {
+    animation: none;
+    width: auto;
+    border: none;
+  }
+}
