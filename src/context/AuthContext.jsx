@@ -32,6 +32,15 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  const register = async (credentials) => {
+    try {
+      const res = await api.post("/auth/register", credentials);
+      return res.data;
+    } catch (err) {
+      throw err;
+    }
+  };
+
   const logout = async () => {
     try {
       await api.post("/auth/logout");
@@ -47,6 +56,7 @@ export const AuthProvider = ({ children }) => {
       value={{
         user,
         setUser,
+        register,
         loading,
         login,
         logout,
