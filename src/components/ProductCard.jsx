@@ -48,13 +48,16 @@ const ProductCard = ({ product }) => {
           ₹{Number(product.price || 0).toLocaleString("en-IN")}
         </p>
 
-        <Link
-          to={`/products/${product._id}`}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-indigo-700"
+        <button
+          disabled={product.stock <= 0}
+          onClick={() => {
+            // Add product to cart
+          }}
+          className="w-full cursor-pointer rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
         >
-          View Product
-          <i className="fa-solid fa-arrow-right"></i>
-        </Link>
+          <i className="fa-solid fa-cart-shopping mr-2"></i>
+          {product.stock > 0 ? "Add to Cart" : "Out of Stock"}
+        </button>
       </div>
     </div>
   );
