@@ -1,13 +1,13 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import api from "../api/axios";
-import toast from "react-hot-toast";
 
-const AuthContext = createContext();
+const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
+  // Fetch logged-in user on page load
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -21,19 +21,25 @@ export const AuthProvider = ({ children }) => {
     };
 
     fetchData();
-  }, [user]);
+  }, []);
 
+  // Login user
   const login = async (credentials) => {
     const res = await api.post("/auth/login", credentials);
+
     setUser(res.data.user);
+
     return res.data;
   };
 
+  // Register user
   const register = async (credentials) => {
     const res = await api.post("/auth/register", credentials);
+
     return res.data;
   };
 
+  // Logout user
   const logout = async () => {
     try {
       await api.post("/auth/logout");
@@ -61,7 +67,4 @@ export const AuthProvider = ({ children }) => {
   );
 };
 
-// Custom hook to access AuthContext
-export const useAuth = () => {
-  return useContext(AuthContext);
-};
+export const useAuth = () => useContext(AuthContext);

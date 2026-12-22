@@ -1,10 +1,12 @@
 import React, { useState } from "react";
 import logo from "../assets/logo.png";
 import { useAuth } from "../context/AuthContext.jsx";
+import { useCart } from "../context/CartContext.jsx";
 
 const Navbar = () => {
   const [searchQuery, setSearchQuery] = useState("");
-  const cartCount = 3;
+  const { cartItems } = useCart();
+  const cartCount = cartItems.length;
 
   const { isAuthenticated, user, logout } = useAuth();
 
