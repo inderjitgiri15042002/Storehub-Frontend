@@ -1,15 +1,18 @@
 import React from "react";
 import { useCart } from "../context/CartContext";
+import toast from "react-hot-toast";
 
 const ProductCard = ({ product }) => {
-  const { addCartItems, loading } = useCart();
+  const { addCartItems, addingProductId } = useCart();
+
+  const isAdding = addingProductId === product._id;
 
   const handleAddToCart = async () => {
     try {
       await addCartItems(product._id, 1);
-      alert("Product added to cart successfully!");
+      toast.success("Product added to cart!");
     } catch (error) {
-      alert(error.response?.data?.message || "Failed to add product");
+      toast.error(error.response?.data?.message || "Failed to add product");
     }
   };
 
@@ -25,7 +28,6 @@ const ProductCard = ({ product }) => {
 
   return (
     <div className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
-      {/* Product Image */}
       <div className="relative flex h-56 items-center justify-center overflow-hidden bg-slate-50 p-5">
         <img
           src={image}
@@ -44,7 +46,6 @@ const ProductCard = ({ product }) => {
         </span>
       </div>
 
-      {/* Product Details */}
       <div className="p-5">
         <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-indigo-600">
           {category || "General"}
@@ -58,15 +59,18 @@ const ProductCard = ({ product }) => {
           ₹{Number(product.price || 0).toLocaleString("en-IN")}
         </p>
 
-        {/* Add to Cart */}
         <button
           onClick={handleAddToCart}
-          disabled={product.stock <= 0 || loading}
+          disabled={product.stock <= 0 || isAdding}
           className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
         >
-          <i className="fa-solid fa-cart-shopping"></i>
+          <i
+            className={`fa-solid ${
+              isAdding ? "fa-spinner fa-spin" : "fa-cart-shopping"
+            }`}
+          ></i>
 
-          {loading
+          {isAdding
             ? "Adding..."
             : product.stock > 0
               ? "Add to Cart"

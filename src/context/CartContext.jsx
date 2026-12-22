@@ -5,13 +5,12 @@ const CartContext = createContext(null);
 
 export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const [addingProductId, setAddingProductId] = useState(null);
   const [error, setError] = useState("");
 
-  // Add product to cart
   async function addCartItems(productId, quantity = 1) {
     try {
-      setLoading(true);
+      setAddingProductId(productId);
       setError("");
 
       const res = await api.post("/cart", {
@@ -20,12 +19,13 @@ export const CartProvider = ({ children }) => {
       });
 
       setCartItems(res.data.cart.items);
+
       return res.data;
     } catch (err) {
       setError(err.response?.data?.message || "Unable to add product");
       throw err;
     } finally {
-      setLoading(false);
+      setAddingProductId(null);
     }
   }
 
@@ -35,7 +35,7 @@ export const CartProvider = ({ children }) => {
         cartItems,
         setCartItems,
         addCartItems,
-        loading,
+        addingProductId,
         error,
       }}
     >
